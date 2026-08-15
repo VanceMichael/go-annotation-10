@@ -80,13 +80,13 @@ func (a *Archiver) Commit(batch []model.DamageReport) (err error) {
 		return fmt.Errorf("archive: 归档批次为空")
 	}
 	t := a.begin()
-	defer func(err error) {
+	defer func() {
 		if err != nil {
 			t.rollback()
 			return
 		}
 		t.commit()
-	}(err)
+	}()
 
 	for i, r := range batch {
 		if verr := r.Validate(); verr != nil {
